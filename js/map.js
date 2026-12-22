@@ -10,8 +10,8 @@ const street = L.tileLayer(
 );
 
 const dark = L.tileLayer(
-  "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-  { maxZoom: 19, attribution: "&copy; CARTO" }
+  "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+  { maxZoom: 16, attribution: "Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ" }
 );
 
 const terrain = L.tileLayer(
@@ -24,7 +24,7 @@ const satellite = L.tileLayer(
   { maxZoom: 19, attribution: "Tiles &copy; Esri" }
 );
 
-// ── Map instance ───────────────────────────────────────
+// ── Map instance ─────────────────────────────────────
 export const map = L.map("map", {
   center: [20, 0],
   zoom: 2,
@@ -33,15 +33,15 @@ export const map = L.map("map", {
   layers: [street]
 });
 
-// ── Layer control ──────────────────────────────────────
+// ── Layer control ────────────────────────────────────
 L.control.layers({ "Street": street, "Dark": dark, "Terrain": terrain, "Satellite": satellite }, null, {
   position: "topleft"
 }).addTo(map);
 
-// ── Scale control ──────────────────────────────────────
+// ── Scale control ────────────────────────────────────
 L.control.scale({ metric: true, imperial: true, position: "bottomleft" }).addTo(map);
 
-// ── Rendering panes (z-order) ──────────────────────────
+// ── Rendering panes (z-order) ────────────────────────
 export const FOOTPRINT_PANE = "footprint-pane";
 map.createPane(FOOTPRINT_PANE);
 map.getPane(FOOTPRINT_PANE).style.zIndex = 300;
@@ -72,7 +72,7 @@ map.createPane(USER_PANE);
 map.getPane(USER_PANE).style.zIndex = 500;
 map.getPane(USER_PANE).style.pointerEvents = "auto";
 
-// ── User marker ────────────────────────────────────────
+// ── User marker ──────────────────────────────────────
 const userIcon = L.divIcon({
   className: "",
   html: `<span class="material-symbols-rounded user-marker" style="font-size:34px">location_on</span>`,

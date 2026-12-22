@@ -5,7 +5,7 @@
 // all other app functionality works offline.
 // ======================================================
 
-const CACHE    = "sat-v8";
+const CACHE    = "sat-v9";
 const PRECACHE = [
   "/sat/",
   "/sat/index.html",
@@ -57,7 +57,6 @@ self.addEventListener("fetch", e => {
   // Always go to network for tile layers, CDN libs, and Nominatim
   const networkOnly = [
     "tile.openstreetmap.org",
-    "basemaps.cartocdn.com",
     "opentopomap.org",
     "arcgisonline.com",
     "nominatim.openstreetmap.org",
