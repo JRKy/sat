@@ -5,7 +5,7 @@
 // all other app functionality works offline.
 // ======================================================
 
-const CACHE    = "sat-v9";
+const CACHE    = "sat-v10";
 const PRECACHE = [
   "/sat/",
   "/sat/index.html",
