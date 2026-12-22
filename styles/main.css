@@ -477,12 +477,10 @@ html, body {
 ========================================= */
 @media (max-width: 600px) {
   #sat-window {
-    top: auto;
-    bottom: 0;
     left: 0;
     right: 0;
     width: 100%;
-    max-height: 55vh;
+    max-height: 70vh;
     border-radius: 20px 20px 0 0;
     border-left: none;
     border-right: none;
