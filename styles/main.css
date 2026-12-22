@@ -806,24 +806,27 @@ span.user-marker {
   background: var(--bg) !important;
   border: 1px solid var(--border) !important;
   border-radius: 6px !important;
-  padding: 3px 6px !important;
+  padding: 4px 8px !important;
   box-shadow: var(--shadow-sm) !important;
-  font-family: var(--font) !important;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 .leaflet-control-scale-line {
   background: transparent !important;
   border: none !important;
-  border-bottom: 2px solid var(--text) !important;
+  border-bottom: 1px solid var(--text) !important;
   color: var(--text) !important;
-  font-size: 11px !important;
-  font-weight: 500 !important;
-  line-height: 1.2 !important;
-  margin: 1px 0 2px 0 !important;
-  padding: 0 2px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0.2px !important;
+  margin: 2px 0 3px 0 !important;
+  padding: 0 4px 1px 4px !important;
   height: auto !important;
+  white-space: nowrap !important;
 }
 
 .leaflet-control-layers-base label { color: var(--text); }
