@@ -506,19 +506,25 @@ html, body {
   #sat-table th  { font-size: 10px; }
 
   #search-container { 
-    width: calc(100vw - 24px); 
-    left: 12px; 
+    left: 58px;
+    right: 12px;
+    width: auto;
     transform: none; 
   }
 
   #geo { 
-    bottom: calc(48vh + 12px + var(--safe-bottom)); 
+    bottom: calc(55vh + 12px + var(--safe-bottom)); 
     right: calc(12px + var(--safe-right));
   }
 
   .leaflet-bottom.leaflet-left { 
-    margin-bottom: calc(48vh + 8px + var(--safe-bottom)); 
+    margin-bottom: calc(55vh + 8px + var(--safe-bottom)); 
     margin-left: 12px;
+  }
+
+  .leaflet-top.leaflet-left {
+    margin-top: 12px;
+    margin-left: 8px;
   }
 
   .leaflet-control-scale {
