@@ -125,14 +125,32 @@ export function initFloatingWindow() {
     saveWinPos(rect.left, rect.top);
   });
 
-  const savedPos = loadPersistedWinPos();
-  if (savedPos && !isMobile()) {
-    applyPos(savedPos.x, savedPos.y);
+  function syncLayout() {
+    if (isMobile()) {
+      // Let CSS bottom-sheet rules take over; clear any absolute positioning
+      win.style.left = "";
+      win.style.top = "";
+      win.style.right = "";
+      return;
+    }
+    const savedPos = loadPersistedWinPos();
+    if (savedPos) {
+      applyPos(savedPos.x, savedPos.y);
+    } else {
+      // Default top-right-ish if nothing saved
+      const rect = win.getBoundingClientRect();
+      applyPos(window.innerWidth - rect.width - 16, 16);
+    }
   }
 
+  syncLayout();
+
   window.addEventListener("resize", () => {
-    if (isMobile()) return;
-    const rect = win.getBoundingClientRect();
-    applyPos(rect.left, rect.top);
+    // Always re-sync so orientation changes can't leave the window off-screen
+    syncLayout();
+  });
+
+  window.addEventListener("orientationchange", () => {
+    setTimeout(syncLayout, 100);
   });
 }
