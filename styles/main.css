@@ -522,17 +522,12 @@ html, body {
   }
 
   .leaflet-control-scale {
-    background: var(--bg) !important;
-    border: 1px solid var(--border) !important;
-    border-radius: 6px !important;
     padding: 2px 4px !important;
-    box-shadow: var(--shadow-sm) !important;
   }
 
   .leaflet-control-scale-line {
-    border: none !important;
-    margin: 1px 0 !important;
-    background: transparent !important;
+    font-size: 10px !important;
+    border-bottom-width: 1.5px !important;
   }
 }
 
@@ -803,11 +798,28 @@ span.user-marker {
 
 .leaflet-control-zoom a:hover { background: var(--bg-hover) !important; }
 
+.leaflet-control-scale {
+  background: var(--bg) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 6px !important;
+  padding: 3px 6px !important;
+  box-shadow: var(--shadow-sm) !important;
+  font-family: var(--font) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 .leaflet-control-scale-line {
-  background: var(--bg);
-  border-color: var(--border);
-  color: var(--text);
-  font-size: 11px;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid var(--text) !important;
+  color: var(--text) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  margin: 1px 0 2px 0 !important;
+  padding: 0 2px !important;
+  height: auto !important;
 }
 
 .leaflet-control-layers-base label { color: var(--text); }
